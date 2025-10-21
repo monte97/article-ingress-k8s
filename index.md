@@ -203,8 +203,7 @@ kubectl wait --namespace ingress-nginx \
 
 > #### 💡 La Teoria: La Stabilità del `NodePort` Statico
 > Il file `kind-ingress-deploy.yaml` è stato modificato per usare un `Service` di tipo `NodePort` con porte **fisse**.
-> *   **Il Problema**: Il manifest standard per `kind` a volte usa `type: LoadBalancer`, che può portare il cluster ad assegnare una porta **casuale** ad ogni avvio, rompendo il nostro mapping.
-> *   **La Soluzione**: Abbiamo forzato il servizio a usare `type: NodePort` e a esporsi sempre sulle porte `32000` (HTTP) e `32443` (HTTPS).
+> Abbiamo forzato il servizio a usare `type: NodePort` e a esporsi sempre sulle porte `32000` (HTTP) e `32443` (HTTPS).
 >     ```yaml
 >     # Estratto da kind-ingress-deploy.yaml
 >     spec:
